@@ -42,11 +42,10 @@ conservati in PostgreSQL e gestiti tramite Drizzle ORM. La configurazione
 consente di scegliere il provider e il modello AI. Le credenziali sono
 configurazioni d'ambiente e non devono essere pubblicate nel repository.
 
-La struttura del progetto è stata organizzata nella root del repository,
-insieme a `package.json`, alla configurazione Nuxt e alla documentazione.
+La struttura del progetto è stata organizzata nella root del repository
+insieme alla configurazione Nuxt e alla documentazione.
 Questa disposizione permette a GitHub e a Vercel di rilevare direttamente
-l'applicazione senza dover indicare una sottocartella come directory del
-progetto.
+l'applicazione.
 
 ### Verifica e risultati
 
@@ -63,27 +62,10 @@ manuali nella
 Non vengono dichiarate superate se non sono state eseguite nell'ambiente
 completo, con database e credenziali di prova.
 
-La build locale non garantisce da sola il funzionamento del deployment
-remoto: su Vercel occorre impostare la directory radice del progetto sulla
-root del repository e configurare le variabili d'ambiente richieste.
-
-### Limiti e sviluppi futuri
-
-Il risultato dipende dalla disponibilità e dalla configurazione del provider
-AI e dalla qualità delle informazioni fornite dall'utente. Gli importi
-possono essere incompleti o inesatti e devono essere controllati prima
-dell'uso. Le funzionalità che richiedono database e servizi esterni devono
-essere verificate anche in un ambiente di test dedicato.
-
-Come sviluppi futuri si possono aggiungere test automatici per gli endpoint e
-la validazione, migliorare la valutazione della qualità del preventivo e
-integrare strumenti di revisione o personalizzazione dei modelli generati.
+Su Vercel ho impostato la directory radice del progetto e configurato le variabili d'ambiente richieste.
 
 ### Conclusione
 
-Il progetto riunisce in un unico flusso autenticazione, generazione assistita,
-archiviazione personale ed esportazione PDF. La separazione fra interfaccia,
-server, database e provider rende chiari i principali componenti e consente
-di configurare i servizi senza includere le credenziali nel codice. La
-soluzione costituisce una base funzionante per produrre bozze di preventivo,
-con la necessaria revisione umana prima del loro utilizzo.
+Il progetto  che ho fatto sono riuscito a dividerlo bene in autenticazione, generazione ai,
+ed esportazione PDF. Il preventivo non è al 100% giusto ed
+è prevista la revisione umana prima dell'utilizzo.
