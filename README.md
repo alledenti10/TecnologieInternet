@@ -65,4 +65,4 @@ Per approfondire requisiti, architettura e prove, consulta la
 [specifica del progetto](SPECIFICA_PROGETTAZIONE_IMPLEMENTAZIONE_TESTING.md)
 e la [relazione finale](RELAZIONE_FINALE.md).
 
-> `sql/elimina-tabelle-pubbliche.sql` è uno strumento distruttivo in quanto ho avuto alcune difficolta nel creare le tabelle.
+`sql/elimina-tabelle-pubbliche.sql` è uno strumento distruttivo in quanto ho avuto alcune difficolta nel creare le tabelle.
