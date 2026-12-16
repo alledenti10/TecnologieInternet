@@ -2,7 +2,16 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Preventivi AI',
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/icona-sito.svg' }]
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/icona-sito.svg' },
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'apple-touch-icon', href: '/icona-sito.svg' }
+      ],
+      meta: [
+        { name: 'theme-color', content: '#0f172a' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }
+      ]
     }
   },
 
@@ -64,7 +73,7 @@ export default defineNuxtConfig({
 
   // 🚀 Configurazione Nitro (server Nuxt)
   nitro: {
-    preset: 'node-server',
+    preset: 'vercel',
     // Traccia i pacchetti che combinano ESM e require (nft issue #543).
     externals: {
       traceOptions: { mixedModules: true }
