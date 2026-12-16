@@ -71,7 +71,7 @@ ordina dal più recente.
 
 ## 3. Implementazione del sistema
 
-Il progetto è nella cartella `PreventiviAziendaliGeneratiConAi`.
+Il progetto è nella root del repository.
 L'interfaccia è implementata con Nuxt e Vue; `composables/usePreventivo.ts`
 gestisce la richiesta di generazione e `components/VisualizzatorePreventivo.vue`
 mostra il risultato e consente l'esportazione.
@@ -96,7 +96,7 @@ dichiarazione che siano già state superate.
 
 ### Verifica di build
 
-Dalla cartella `PreventiviAziendaliGeneratiConAi`:
+Dalla root del repository:
 
 ```powershell
 npm ci
@@ -115,7 +115,3 @@ npm run build
 | Esportazione PDF | Esportare un preventivo visualizzato. | Si scarica un PDF leggibile con il contenuto del preventivo. |
 | Limiti input | Provare una descrizione oltre 10.000 caratteri. | La richiesta viene rifiutata con un errore di validazione. |
 | Configurazione mancante | Provare una funzione senza le credenziali necessarie. | L'applicazione segnala un errore, senza esporre chiavi o dettagli sensibili. |
-
-Annotare per ogni prova data, esito e problema osservato. Eseguire i test di
-integrazione solo con un database e credenziali di prova; non usare o
-pubblicare segreti reali.

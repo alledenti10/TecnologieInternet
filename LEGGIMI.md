@@ -1,24 +1,36 @@
 # Preventivi aziendali generati con AI
 
-L'applicazione Nuxt si trova nella cartella `PreventiviAziendaliGeneratiConAi`.
-I file applicativi hanno nomi italiani; i nomi tecnici richiesti da Nuxt, npm
- e Git sono conservati.
+Applicazione Nuxt/Vue per creare preventivi a partire da una descrizione,
+salvarli in PostgreSQL e scaricarli in PDF. Supabase gestisce gli account;
+il provider AI è configurabile (OpenRouter è quello predefinito).
 
-- [Istruzioni del progetto](PreventiviAziendaliGeneratiConAi/LEGGIMI.md)
-- [Mappa delle cartelle e dei file](PreventiviAziendaliGeneratiConAi/documentazione/MAPPA_PROGETTO.md)
-- Guida per l'esposizione: `C:/Users/user/Desktop/Tecnologie_Internet_Progetto.txt`.
+## Documentazione
 
-## Avvio
+- [Specifica, progettazione, implementazione e testing](SPECIFICA_PROGETTAZIONE_IMPLEMENTAZIONE_TESTING.md)
+- [Relazione finale](RELAZIONE_FINALE.md)
+
+## Avvio in locale
+
+Il progetto richiede Node.js 22.12 o successivo. Dalla root del repository:
 
 ```powershell
-cd PreventiviAziendaliGeneratiConAi
 npm ci
 npm run dev
 ```
 
-Apri `http://localhost:3000/accesso`. Se le dipendenze sono già installate,
-è sufficiente `npm run dev`. Per un progetto già configurato conserva il `.env`.
+Apri `http://localhost:3000/accesso`. Il comando `npm run dev` compila anche
+lo stile PDF. Le credenziali locali vanno conservate nel file `.env`, che non
+deve essere caricato su GitHub.
 
-La riorganizzazione non richiede di ricreare le tabelle o gli account Supabase.
-I precedenti indirizzi delle pagine restano disponibili tramite alias.
-Le prove di funzionamento sono lasciate all'autore del progetto.
+## Deploy su Vercel
+
+Il progetto Nuxt e il `package.json` si trovano nella root del repository.
+Nelle impostazioni Vercel imposta **Root Directory** sulla root (`.` o campo
+vuoto, secondo l'interfaccia) e configura in **Environment Variables** le
+variabili necessarie per Supabase, database e provider AI. Non copiare le
+chiavi private nel repository.
+
+Per un database nuovo, lo script `sql/ricrea-tabelle-progetto.sql` definisce
+le tabelle e le policy. Non rilanciarlo su tabelle già esistenti.
+`sql/elimina-tabelle-pubbliche.sql` è uno strumento distruttivo e non serve
+per avviare l'applicazione.
